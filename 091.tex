@@ -1,0 +1,1122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,tikz}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{definition}
+\newtheorem{question}[thm]{Question}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Easy quantum groups in positive characteristic}
+\author{Lynx 2.2, Astra 6.3 and Opus 5.5}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The easy quantum groups are defined by relations with integer coefficients, so they make sense over any field. Over a field of characteristic $p>0$ the partition maps can still give all the intertwiners, even when there is no normalized Haar functional. We prove this for the group-theoretical families and for the free orthogonal groups, and we determine exactly when the Temperley-Lieb endomorphism algebras are semisimple. For the quantum permutation group $S_N^+$ with $N\geq4$ we obtain reconstruction in total degree at most $N+1$ over every field, and in all degrees for $N=4$ in characteristic different from $2$. As an application, we give a negative answer to Bichon's question on universal cosemisimple coactions, on $4$ points for all primes $p>4$, and on $N$ points for a range of primes $p>N$.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+The easy quantum groups from \cite{bs} are compact quantum groups in the sense of Woronowicz \cite{wo}, whose intertwiners are given by partitions. Their defining relations have integer coefficients, so they make sense over any field. We study here what happens over fields of positive characteristic, where semisimplicity is lost.
+
+Let us start with the permutation group $S_N$ acting on $F^N$, where $F$ is a field and $N\geq2$. Which matrices commute with all the permutation matrices? The entries must be constant on the diagonal, and constant off it. Thus the answer is
+\[
+ End_{S_N}(u)=F I+F J,\qquad J=\begin{pmatrix}
+ 1&\ldots&1\\ \vdots&&\vdots\\ 1&\ldots&1
+ \end{pmatrix}.
+\]
+This answer works over any field. But now try to project onto the line of constant vectors. The usual projection is $J/N$, and if the characteristic $p$ divides $N$ we have $J^2=NJ=0$. The above algebra has then only the idempotents $0,1$, and the line of constants has no invariant complement.
+
+The matrices $I$ and $J$ come from the $2$ partitions of one input and one output. Here they are, with the input at the bottom, joined in one block, or left as $2$ singletons.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill (0,0) circle(2pt); \fill (0,1.6) circle(2pt);
+\draw[magenta,line width=1.3pt] (0,0)--(0,1.6);
+\node at (0,-.5) {$I$};
+\fill (3,0) circle(2pt); \fill (3,1.6) circle(2pt);
+\draw[blue,line width=1.3pt] (3,0)--(3,.5); \draw[blue,line width=1.3pt] (3,1.6)--(3,1.1);
+\node at (3,-.5) {$J$};
+\end{tikzpicture}
+\end{center}
+
+The idea of easiness is to use partitions in order to describe the intertwiners between arbitrary tensor powers. For a partition $\pi$ of $k$ inputs and $l$ outputs we put
+\[
+ T_\pi(e_{i_1}\otimes\ldots\otimes e_{i_k})
+ =\sum_{j_1,\ldots,j_l=1}^N
+ \delta_\pi\begin{pmatrix}i_1&\ldots&i_k\\j_1&\ldots&j_l\end{pmatrix}
+ e_{j_1}\otimes\ldots\otimes e_{j_l},
+\]
+where $\delta_\pi$ is $1$ if the indices agree within each block, and $0$ otherwise. Different blocks may have the same index.
+
+Starting with a category of partitions $D$, we ask that all the associated maps intertwine the tensor powers of a matrix $u$. This defines a coordinate Hopf algebra $H_D(N;F)$. By reconstruction we mean the equality
+\[
+ Hom(u^{\otimes k},u^{\otimes l})
+ =span_F\{T_\pi\mid\pi\in D(k,l)\}
+\]
+for all $k,l$, with the analogous convention for words in $u$ and its conjugate. The inclusion from right to left holds by definition.
+
+The classification of the easy categories is given in \cite{list}. Over $\mathbb C$ reconstruction holds by Tannakian duality, and the Haar measure \cite{wo} makes all the representations semisimple. The same holds over all fields of characteristic zero, see \cite{zero,fields}. Here we take up the positive characteristic question from \cite{fields}. Recall that a Hopf algebra is called cosemisimple when every finite dimensional comodule is a direct sum of simple ones, or equivalently, when it admits a normalized Haar functional.
+
+Write $\xi_\pi$ for the vector obtained when all the points of $\pi$ are outputs. For example the pair gives $\sum_ie_i\otimes e_i$. Our first result explains when the usual integration formula works.
+
+\begin{introthm}
+For an orthogonal easy family over a field $F$, reconstruction and cosemisimplicity hold together if and only if the ordinary dot product is nondegenerate on
+\[
+ span_F\{\xi_\pi\mid\pi\in D(k)\}
+\]
+for every $k$, where $D(k)$ denotes the partitions of a row of $k$ points.
+\end{introthm}
+
+For $S_N$ the intertwiners are given by all partitions, in any characteristic, and the above criterion is Maschke's theorem. For the group-theoretical categories of Raum and Weber \cite{rwg} the situation is similar, except that one has to keep track of a group element attached to each string of indices.
+
+\begin{introthm}
+For the group-theoretical families, reconstruction holds over every field and over $\mathbb Z$. In characteristic $p>0$ the Hopf algebra is cosemisimple precisely for $p>N$. In the finite family of \cite{zero}, every group algebra $F[L]$ of a finite group occurs as the endomorphism algebra of a summand of a tensor power, and for a nontrivial $p$-group this summand is indecomposable and not simple.
+\end{introthm}
+
+For the free orthogonal group $O_N^+$ we use Bichon's equivalence with quantum $SL_2$ \cite{bic}, which holds in arbitrary characteristic. The answer involves the Chebyshev polynomials $U_0=1$, $U_1=x$ and $U_{j+1}=xU_j-U_{j-1}$, which will appear twice in this paper, with different arguments.
+
+\begin{introthm}
+For $O_N^+$ with $N\geq2$, the noncrossing pairings give a basis of the intertwiners over every field. In characteristic $p>0$ put
+\[
+ l=\min\{j\geq2\mid U_{j-1}(N)=0\text{ in }F\}.
+\]
+Then $End(u^{\otimes n})$ is semisimple exactly when $n<l$, or when $p\mid N$, $n$ is odd and $n<2p$. In particular $O_N^+$ is never cosemisimple in positive characteristic.
+\end{introthm}
+
+We also compute the dimensions of the indecomposable summands, using the tilting characters of Sutton, Tubbenhauer, Wedrich and Zhu \cite{stwz}. For instance $O_3^+$ in characteristic $5$ has an indecomposable summand of dimension $165$ in its $5$th tensor power, which is not simple.
+
+Our main results concern the quantum permutation group $S_N^+$ of Wang \cite{wang}, whose category $NC$ consists of all noncrossing partitions. Here no monoidal equivalence is available in general, and we detect the crossing partitions by hand, by using matrix models with $2\times2$ entries, and for $N=4$ the twisting of $SO_3$ from \cite{bb4}.
+
+\begin{introthm}
+For $S_N^+$ with $N\geq4$ over any field, the maps $T_\pi$ with $\pi\in NC(k,l)$ form a basis of $Hom(u^{\otimes k},u^{\otimes l})$ for $k+l\leq N+1$. For $N=4$ and $char(F)\ne2$ the same conclusion holds in every degree.
+\end{introthm}
+
+In characteristic $p>N\geq4$, Bichon asks in \cite{bper} whether there is a universal cosemisimple Hopf algebra coacting on $F^N$. In characteristic zero the answer is the coordinate algebra of $S_N^+$. In positive characteristic, even if $S_N^+$ fails to be cosemisimple, a different object might still have this universal property. The relevant number is the first zero of the Chebyshev polynomials at a square root $d$ of $N$, namely
+\[
+ r(N,p)=\min\{j\geq1\mid U_j(d)=0\},\qquad d^2=N\text{ in }\bar F.
+\]
+
+\begin{introthm}
+For $N\geq4$ in characteristic $p>0$, assume that $N=4$, or that $r(N,p)\leq N+1$. Then the Hopf algebra of $S_N^+$ is not cosemisimple, and if $p>N$, there is no universal cosemisimple Hopf algebra coacting on $F^N$.
+\end{introthm}
+
+We have $r(N,p)\leq p$, so the first conclusion covers every prime $p\leq N+1$. The second one applies for instance to $(N,p)=(5,11),(5,29),(6,19),(6,71)$, and to all primes $p>4$ for $N=4$. We also reduce the general case of Bichon's question, in odd characteristic, to a statement about $5$ points.
+
+The paper is organized as follows. Sections 1-4 discuss reconstruction, integration, and the group-theoretical and classical examples. Sections 5-7 deal with the free orthogonal groups, and Sections 8-10 deal with the quantum permutation groups and their Gram matrices. Sections 11-12 deal with the universality question, and with the reduction to $5$ points. All the computations are done with the Python programs in the accompanying code folder, which we mention where used.
+
+\section{Easy Hopf algebras over integers}
+
+We first set up the easy Hopf algebras over an arbitrary commutative ring. The passage from the classical groups to their free versions in \cite{generic,bs,wang} amounts in many examples to removing the crossings from a list of partitions, and we use the conventions of \cite{zero,list}. Partitions are drawn on one row, with letters for the blocks, and signs $+,-$ standing for a representation and its conjugate.
+
+\begin{defn}
+An easy category $D$ consists of partitions of signed rows. It contains the opposite-sign pair, and is closed under juxtaposition, cyclic rotation, reflection with change of signs, and capping $2$ neighbors of opposite signs, which joins their blocks and erases the $2$ points.
+\end{defn}
+
+A partition $\pi$ of the row $a^*b$, with $a^*$ the reversed word with changed signs, is regarded as an arrow from $a$ to $b$. The corresponding linear map $T_\pi$ has entry $1$ at output $i$ and input $j$ when the string $(j_{|a|},\ldots,j_1,i_1,\ldots,i_{|b|})$ is constant on the blocks, and $0$ otherwise. Composition produces a factor $N$ for each erased component. Here are $2$ of the $3$ pairings of $4$ points, with the corresponding vectors.
+
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.6cm]
+\foreach \x in {0,1,2,3,7,8,9,10}{\fill (\x,0) circle(1.7pt);}
+\draw[magenta,thick] (0,0) arc(180:0:1);
+\draw[blue,thick] (1,0) arc(180:0:1);
+\draw[magenta,thick] (7,0) arc(180:0:1.5);
+\draw[blue,thick] (8,0) arc(180:0:.5);
+\node at (1.5,-.8) {$\sum_{ij}e_i\otimes e_j\otimes e_i\otimes e_j$};
+\node at (8.5,-.8) {$\sum_{ij}e_i\otimes e_j\otimes e_j\otimes e_i$};
+\end{tikzpicture}
+\end{center}
+
+Observe that different blocks may carry the same index, as in the terms with $i=j$ of these sums. We now impose the partition maps as intertwiners.
+
+\begin{defn}
+For a commutative ring $A$ and $N\geq1$, the Hopf algebra $H_D(N;A)$ is generated over $A$ by the entries of $2$ matrices $u,v$ of size $N$, with relations
+\[
+ T_\pi u^a=u^bT_\pi,\qquad\pi\in D(a,b),
+\]
+where $u^a$ is the tensor product using $u$ at plus signs and $v$ at minus signs, and with the matrix coproduct and counit on $u,v$.
+\end{defn}
+
+The opposite-sign pairs give $uv^t=v^tu=vu^t=u^tv=1$, and the antipode interchanges $u$ and $v^t$. The family is called orthogonal when $D$ contains a pair of equal signs. Then $v=u$, and $u$ is an orthogonal matrix. All the basic properties survive over the integers.
+
+\begin{prop}\label{basic}
+The algebras $H_D(N;A)$ are Hopf algebras with $S^2=id$, and $H_D(N;\mathbb Z)\otimes A=H_D(N;A)$. The permutation matrices satisfy all the relations, giving a Hopf algebra map onto the algebra $A^{S_N}$ of functions on $S_N$.
+\end{prop}
+
+\begin{proof}
+The verifications of \cite{zero} only use the relations, which have integer coefficients. For a permutation matrix $\sigma$ we have $\sigma^w\xi_\pi=\xi_\pi$ for every row, since relabeling the indices preserves the condition $\pi\leq\ker i$, and bending legs gives the arrow relations. Products of matrix entries specify every value of a permutation, hence give the point masses.
+\end{proof}
+
+Linear independence of the maps $T_\pi$ is a combinatorial question, which does not depend on the field when $N$ is large. Write $\pi\leq\rho$ when every block of $\pi$ lies in a block of $\rho$.
+
+\begin{prop}\label{independence}
+For $N\geq k$ the vectors $\xi_\pi$, with $\pi$ ranging over all partitions of $k$ points, are linearly independent over every field. Hence the maps $T_\pi$ with $\pi\in P(k,l)$ are independent for $N\geq k+l$.
+\end{prop}
+
+\begin{proof}
+Write $\xi_\pi=\sum_{\rho\geq\pi}\eta_\rho$, where $\eta_\rho$ is the sum of the basis tensors whose index string has kernel exactly $\rho$. The vectors $\eta_\rho$ have disjoint supports, and are nonzero when $\rho$ has at most $N$ blocks. The change of basis is triangular, with diagonal entries $1$.
+\end{proof}
+
+The inverse of this triangular matrix is given by the M\"obius function of the partition lattice, which has integer values. Here is the lattice $P(3)$, written with letters for the blocks, with the values $\mu(\widehat0,\pi)$ in magenta, where $\widehat0$ is the discrete partition.
+
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=1cm]
+\node (t) at (0,2) {$aaa$};
+\node (m1) at (-1,1) {$aab$}; \node (m2) at (0,1) {$aba$}; \node (m3) at (1,1) {$abb$};
+\node (b) at (0,0) {$abc$};
+\foreach \m in {m1,m2,m3}{\draw[blue] (b)--(\m); \draw[blue] (\m)--(t);}
+\node[magenta,right] at (t.east) {$2$};
+\node[magenta,right] at (m1.east) {$-1$}; \node[magenta,right] at (m2.east) {$-1$}; \node[magenta,right] at (m3.east) {$-1$};
+\node[magenta,right] at (b.east) {$1$};
+\end{tikzpicture}
+\end{center}
+
+This integrality will be used repeatedly. Let us also record the basic example of failure of semisimplicity, already discussed in the introduction.
+
+\begin{example}
+For $S_N$ in degree $1$ the intertwiners of $u$ are spanned by $I$ and $J$, the matrix with all entries $1$. We have $J^2=NJ$, so for $p\mid N$ the algebra $End(u)$ is $F[\varepsilon]/(\varepsilon^2)$.
+\end{example}
+
+For $p\mid N$ the only idempotents of $End(u)$ are $0,1$, so the constant vectors have no invariant complement. However, reconstruction itself survives for $S_N$, in every characteristic, and gives a bound for all the easy families.
+
+\begin{thm}\label{sandwich}
+Over every field $F$ we have
+\[
+ Hom_{S_N}(u^a,u^b)=span_F\{T_\pi\mid\pi\in P(a,b)\}.
+\]
+Consequently, for every easy category $D$ we have the inclusions
+\[
+ span_F\{T_\pi\mid\pi\in D(a,b)\}\subset Hom(u^a,u^b)\subset span_F\{T_\pi\mid\pi\in P(a,b)\},
+\]
+where the middle space is computed for $H_D(N;F)$.
+\end{thm}
+
+\begin{proof}
+A matrix commuting with all permutations is constant on the $S_N$-orbits of pairs of index strings. These orbits are the exact kernels, whose indicators are integral combinations of the maps $T_\pi$ by M\"obius inversion. For the second assertion apply the Hopf algebra map of Proposition \ref{basic}: an intertwiner over $H_D(N;F)$ intertwines the permutation matrices.
+\end{proof}
+
+\section{Gram forms and Haar integration}
+
+In this section $D$ is orthogonal, and we explain when the usual integration formula works. Put $V=F^N$, consider the dot product $\langle x,y\rangle=\sum_ix_iy_i$ on $V^{\otimes k}$, and let
+\[
+ E_k=span_F\{\xi_\pi\mid\pi\in D(k)\}.
+\]
+The proof of the reconstruction theorem in \cite{zero} only needs the dot product to be nondegenerate on these spans. Here is the precise statement.
+
+\begin{prop}\label{direct}
+Assume that the dot product is nondegenerate on $E_k$ for every $k$. Let $X_k$ be a matrix whose columns form a basis of $E_k$, and put
+\[
+ P_k=X_k(X_k^tX_k)^{-1}X_k^t .
+\]
+Then $h(u^{\otimes k})=P_k$ defines a normalized Haar functional, reconstruction holds, and the Hopf algebra $H_D(N;F)$ is cosemisimple.
+\end{prop}
+
+\begin{proof}
+By nondegeneracy $V^{\otimes k}=E_k\oplus E_k^\perp$, and $P_k$ is the corresponding projection onto $E_k$. Define $h$ on the monomials of the free algebra by the displayed formula. For a partition map $T$ placed between identities, $T'=1\otimes T\otimes1$, composition gives $T'(E_c)\subset E_d$ and $T'^t(E_d)\subset E_c$, hence $T'(E_c^\perp)\subset E_d^\perp$ and $T'P_c=P_dT'$. Entry by entry, this says that $h$ vanishes on the ideal of relations.
+
+The columns of $P_k$ are fixed vectors, and its rows are fixed covectors, since the transpose of each prescribed vector is an arrow of the category. Thus $u^{\otimes k}P_k=P_k=P_ku^{\otimes k}$, and $h$ is invariant on both sides. If $u^{\otimes k}x=x$, applying $h$ gives $P_kx=x$, so $x\in E_k$. This is reconstruction for fixed vectors, and bending legs gives all the intertwiners. Finally, a Hopf algebra with a normalized integral is cosemisimple, see \cite{andrus,dnr,swe}.
+\end{proof}
+
+The converse holds degree by degree. The point is that cosemisimplicity forces fixed vectors to pair perfectly with fixed covectors. The natural pairing of $u^{\otimes k}$ with itself is not the dot product, but rather the map of the nested caps, which reads the second string backwards.
+
+\begin{center}
+\begin{tikzpicture}[x=.7cm,y=.55cm]
+\foreach \x in {0,1,2,4,5,6}{\fill (\x,0) circle(1.7pt);}
+\draw[magenta,thick] (2,0) arc(180:0:1);
+\draw[blue,thick] (1,0) arc(180:0:2);
+\draw[brown,thick] (0,0) arc(180:0:3);
+\node at (1,-.7) {$x$}; \node at (5,-.7) {$y$};
+\node[right] at (7.5,1.2) {$\beta_3(x,y)=\sum_{ijk}x_{ijk}y_{kji}$};
+\end{tikzpicture}
+\end{center}
+
+In general, we use the reversal map $J_k$, and the corresponding bilinear form $\beta_k$. With these notations, we have the following result.
+
+\begin{prop}\label{converse}
+For an orthogonal matrix comodule $u$ over a cosemisimple Hopf algebra, the form
+\[
+ \beta_k(x,y)=\langle x,J_k y\rangle,\qquad
+ J_k(e_{i_1}\otimes\ldots\otimes e_{i_k})=e_{i_k}\otimes\ldots\otimes e_{i_1},
+\]
+is nondegenerate on $Fix(u^{\otimes k})$. If this space is stable under $J_k$, the ordinary dot product is nondegenerate there too.
+\end{prop}
+
+\begin{proof}
+The nested caps give $\beta_k$ as a comodule map $M\otimes M\to F$, with $M=u^{\otimes k}$. Choose a splitting $M=Fix(M)\oplus C$. Any nonzero comodule map $C\to F$ would split, giving a fixed vector in $C$. Thus for $x\in Fix(M)$ the covector $\beta_k(x,-)$ vanishes on $C$. If it vanishes on $Fix(M)$ as well, then $x=0$ by nondegeneracy on $M$. This proves the first assertion, and the second one follows, since $J_k$ is an involution.
+\end{proof}
+
+For the permutation group everything is explicit. The fixed vectors are spanned by the indicators $1_O$ of the $S_N$-orbits $O$ of index strings, and these are pairwise orthogonal.
+
+\begin{example}
+For $S_N$ we have $\langle 1_O,1_O\rangle=|O|=N(N-1)\ldots(N-m+1)$, where $m$ is the number of distinct letters in the orbit. All these numbers are nonzero in $F$ precisely when $p>N$.
+\end{example}
+
+Thus for $S_N$ the Gram criterion is Maschke's theorem. The general statement is as follows, and this is Theorem A from the introduction.
+
+\begin{thm}\label{thmA}
+For an orthogonal easy family over a field $F$, the following are equivalent.
+\begin{enumerate}
+\item The dot product is nondegenerate on $E_k$, for every $k$.
+\item Reconstruction holds, and $H_D(N;F)$ is cosemisimple.
+\end{enumerate}
+In this case the Haar functional is given by $h(u^{\otimes k})=P_k$.
+\end{thm}
+
+\begin{proof}
+The first condition implies the second, by Proposition \ref{direct}. Conversely, reconstruction gives $Fix(u^{\otimes k})=E_k$. Reflection of the row preserves $D(k)$, so $J_kE_k=E_k$, and Proposition \ref{converse} applies.
+\end{proof}
+
+\section{Semidirect products modulo p}
+
+Let $W$ be the free product of countably many copies of $\mathbb Z_2$, one for each letter, and let $R$ be a normal subgroup of $W$ invariant under all relabelings of the letters, including identifications. The category $P_R$ consists of the rows whose reading, with one letter per block, belongs to $R$. These are the group-theoretical categories of Raum and Weber \cite{rwg}, and their quantum groups are semidirect products $\widehat\Gamma_N\rtimes S_N$, in the spirit of the exact factorizations studied by Natale \cite{natale}. For finite dimensional Hopf algebras in general, see Andruskiewitsch \cite{andrus}. The semidirect product structure suggests testing against the permutation group and the diagonal group separately.
+
+Write $a_1,\ldots,a_N$ for the images of the first $N$ letters in $W/R$, generating the diagonal group $\Gamma_N$. A string $i=(i_1,\ldots,i_k)$ has grade $g(i)=a_{i_1}\ldots a_{i_k}$. Let $L_g\subset S_N$ be the stabilizer of $g$, and $X_{gk}$ the set of strings of length $k$ and grade $g$.
+
+\begin{prop}\label{points}
+Over every field, and over $\mathbb Z$, reconstruction holds for $P_R$. An integral matrix intertwining $u^{\otimes k}$ and $u^{\otimes l}$ in $H_{P_R}(N;\mathbb Z)$ is an integral combination of the maps $T_\pi$.
+\end{prop}
+
+\begin{proof}
+Both the permutation matrices and $diag(a_1,\ldots,a_N)$ over the group algebra of $\Gamma_N$ satisfy the defining relations. Indeed the second one, evaluated on a row, gives the reading of the indices, which belongs to the image of $R$. Thus an intertwiner $T$ is constant on $S_N$-orbits, and $T_{ji}(g(i)-g(j))=0$ shows that it is supported on pairs of equal grades. Conversely, $g(i)=g(j)$ means that the exact equality pattern of the reversed input followed by the output belongs to $P_R$, after renaming the indices by block letters. All its coarsenings still belong to $P_R$, and M\"obius inversion expresses the orbit indicator as an integral combination of the maps $T_\pi$.
+\end{proof}
+
+The program grades.py confirms the equality of dimensions over $\mathbb F_2,\mathbb F_3,\mathbb F_5,\mathbb F_7$ in small cases, with the model of $\Gamma_N$ from gammamodel.py. The decomposition of \cite{zero} now holds over every field, with the same proof.
+
+\begin{prop}\label{decomp}
+For $P_R$ and any field $F$ we have
+\[
+ End(u^{\otimes k})\simeq\prod_{[g]}End_{F[L_g]}(F[X_{gk}]),
+\]
+with one grade $g$ for each $S_N$-orbit of grades occurring at length $k$.
+\end{prop}
+
+\begin{proof}
+A grade-preserving operator is a family of matrices on the spaces $F[X_{gk}]$. Requiring it to commute with permutations determines all the matrices on an orbit from one of them, with consistency exactly the condition of commuting with $L_g$. Proposition \ref{points} shows that these conditions suffice.
+\end{proof}
+
+Since the fixed vectors are the orbit indicators $1_O$ of strings of grade $1$, the Gram criterion is again Maschke's theorem. If $p>N$, the Haar functional is explicitly
+\[
+ h(u^{\otimes k})=\sum_O\frac{1_O1_O^t}{|O|},
+\]
+the sum being over the $S_N$-orbits of strings of length $k$ reading $1$ in $\Gamma_N$.
+
+Now take $R=W''(W')^3$, the family of \cite{zero} realizing every finite group algebra. Here $\Gamma_N$ is finite, of order $2^N3^{(N-2)2^{N-1}+1}$. For the directed triangle on the letters $1,2,3$, the commutators give the grade of the strings $ijikjiki$, with $(i,j,k)$ running over the $3$ cyclic shifts.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=stealth]
+\node[circle,draw,magenta,inner sep=2pt] (a) at (90:1) {$1$};
+\node[circle,draw,magenta,inner sep=2pt] (b) at (210:1) {$2$};
+\node[circle,draw,magenta,inner sep=2pt] (c) at (330:1) {$3$};
+\draw[->,thick,blue] (a)--(b); \draw[->,thick,blue] (b)--(c); \draw[->,thick,blue] (c)--(a);
+\node[right] at (2,.35) {$[a_1,a_2][a_2,a_3][a_3,a_1]=a_1a_2a_1a_3a_2a_1a_3a_1$};
+\node[right] at (2,-.35) {strings $12132131,\ 23213212,\ 31321323$};
+\end{tikzpicture}
+\end{center}
+
+Rotation of the triangle preserves the grade, since the commutators commute, while reversing the triangle inverts it. In characteristic $3$ this produces a non-semisimple summand, as follows.
+
+\begin{example}
+Let $F$ have characteristic $3$, and $N=3$. The span $V$ of the $6$ basic tensors $ijikjiki$ with $i,j,k$ distinct is a direct summand of $u^{\otimes8}$, with
+\[
+ End(V)\simeq F[\mathbb Z_3]\simeq F[t]/((t-1)^3).
+\]
+In particular $V$ is indecomposable, but not simple.
+\end{example}
+
+Indeed, sending $a_1,a_2,a_3$ to $(12),(23),1$ in $S_3$ kills $R$ and gives a $3$-cycle, so the $2$ grades are distinct, and each of them has a regular $\mathbb Z_3$-orbit. Over $\mathbb Q$ we get $\mathbb Q\times\mathbb Q(\sqrt{-3})$ instead, see \cite{zero}. In general, we have the following result, which is Theorem B from the introduction.
+
+\begin{thm}\label{thmB}
+For the group-theoretical families the following hold.
+\begin{enumerate}
+\item Reconstruction holds over every field, and over $\mathbb Z$.
+\item In characteristic $p$ the Hopf algebra is cosemisimple if and only if $p>N$.
+\item For $R=W''(W')^3$ and every finite group $L$ there are $N,k$ and a direct summand $V$ of $u^{\otimes k}$ with $End(V)\simeq F[L]$. If $F$ has characteristic $p$ and $L$ is a nontrivial $p$-group, then $V$ is indecomposable, but not simple.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+The first assertion is Proposition \ref{points}. For the second one, if $p>N$ the orbit indicators form an orthogonal basis of each $E_k$, with squared norms $N(N-1)\ldots(N-m+1)\ne0$, and Theorem \ref{thmA} applies. If $p\leq N$, take the orbit of the string $11\,22\,\ldots\,NN$. It has grade $1$, and its indicator is a nonzero basis vector orthogonal to the entire fixed space, since its squared length is $N!$. Apply Theorem \ref{thmA} again.
+
+For the third assertion use the word constructed in \cite{zero} from a directed graph with automorphism group $L$. The construction uses only the group $\Gamma_N$ and permutations of letters, the word uses all $N$ letters, and the stabilizer of its grade is $L$. Project onto its $S_N$-orbit. At the chosen grade we have a regular $L$-set, so Proposition \ref{decomp} gives the commutant of the regular action, isomorphic to $F[L]$ by inversion. For a nontrivial $p$-group the augmentation ideal is nilpotent, by induction using a central element $z$ of order $p$, and $(z-1)^p=0$. Hence the endomorphism algebra is local, and is not a division ring.
+\end{proof}
+
+\section{Obstructions and classical groups}
+
+A map of Hopf algebras $H\to K$ turns an $H$-comodule into a $K$-comodule, by composing the coaction with the map. This gives bounds on fixed spaces, but one must take care with semisimplicity. A subcoalgebra of a cosemisimple coalgebra is cosemisimple, but a quotient need not be. Even in characteristic zero, the restriction of functions from $SL_2$ to its upper triangular subgroup gives a quotient of a cosemisimple Hopf algebra which is not cosemisimple, because the standard plane, restricted to this subgroup, has an invariant line without an invariant complement.
+
+By the classical version of an easy family we mean the affine group scheme obtained by imposing commutativity on the coordinate algebra. For example $U_N^+$ gives in this way $GL_N$, with $v=(u^{-1})^t$, and the category of pairings and singletons gives the bistochastic group scheme
+\[
+ B_N=\{g\in O_N\mid g\mathbf 1=\mathbf 1\},
+\]
+where $\mathbf 1$ is the column of ones. In positive characteristic, these classical versions are not linearly reductive.
+
+\begin{prop}\label{classical}
+For $N\geq4$ and $p$ odd, the group schemes $GL_N,O_N$ are not linearly reductive. The same holds for $B_N$ with $p\nmid N$, and in this case $B_N\simeq O_{N-1}$ over the algebraic closure.
+\end{prop}
+
+\begin{proof}
+We can extend to the algebraic closure, since a normalized integral extends by linearity. For $p\nmid N$ the line of constants is nonisotropic, and $B_N$ is the orthogonal group of its orthogonal complement. In each case the group scheme is smooth, with identity component which is not a torus, so the result follows from Nagata's theorem \cite{nagata}.
+\end{proof}
+
+On the other hand, by the invariant theory of De Concini and Procesi \cite{dcp}, reconstruction holds for $O_N$ in odd characteristic, and for $GL_N$ in every characteristic, with pairings and opposite-sign pairings respectively. One can first extend the field, since the intertwiner equations are linear. Over the algebraic closure the groups in these assertions are smooth, so their points detect the equations. In characteristic $2$ we have to distinguish the orthogonal group scheme from its group of points.
+
+\begin{example}
+In characteristic $2$ the coordinate algebra of $O_N$ has the nonzero nilpotent elements $r_i-1$, where $r_i=\sum_ju_{ij}$. Indeed $r_i^2=\sum_ju_{ij}^2=1$, while $u=I+\varepsilon E_{11}$ with $\varepsilon^2=0$ is an orthogonal matrix over the dual numbers, at which $r_1-1$ takes the value $\varepsilon$.
+\end{example}
+
+This is the algebraic shadow of the fact that, in characteristic $2$, the sphere $\sum_ix_i^2=1$ becomes the doubled hyperplane $(\sum_ix_i-1)^2=0$. For the free orthogonal group there is a uniform calculation, including this characteristic, to be explained in the next section.
+
+Coming back to the quantum groups, the permutation matrices give a direct obstruction to cosemisimplicity, which uses only the pair, and works with colors too. An invariant covector $\varphi$ on $u\otimes v$ is in particular invariant under $S_N$, so it takes a common value $a$ on the diagonal, and a common value $b$ off the diagonal.
+
+\begin{center}
+\begin{tikzpicture}[x=.62cm,y=.62cm]
+\foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+ \ifnum\i=\j \node[draw,magenta,minimum size=.5cm] at (\j,-\i) {$a$};
+ \else \node[draw,blue,minimum size=.5cm] at (\j,-\i) {$b$}; \fi}}
+\node[right] at (4.2,-.9) {$\varphi(\sum_ie_i\otimes e_i)=Na$};
+\node[right] at (4.2,-2.1) {$\varphi(\sum_{i\ne j}e_i\otimes e_j)=N(N-1)b$};
+\end{tikzpicture}
+\end{center}
+
+In a semisimple comodule, a nonzero fixed vector admits an invariant covector taking value one on it. Thus we obtain the following result.
+
+\begin{thm}\label{obstruct}
+Let $F$ have characteristic $p>0$. If $H_D(N;F)$ is cosemisimple then $p\nmid N$. If moreover $D$ contains the singleton and $N\geq2$, we must also have $p\nmid(N-1)$. In particular $B_N$ is not linearly reductive when $p\mid N$.
+\end{thm}
+
+\begin{proof}
+The vector $\xi=\sum_ie_i\otimes e_i$ is fixed by $u\otimes v$, using the dual basis on the second leg, and every invariant covector takes value $Na$ on it, as explained above. With singletons the vector $\sum_{i\ne j}e_i\otimes e_j$ is fixed as well, and every invariant covector takes value $N(N-1)b$ on it. This proves the first assertions, and the last one follows, since $B_N$ is the classical version of the category of pairings and singletons.
+\end{proof}
+
+\section{The free orthogonal quantum group}
+
+For $E\in GL_N(F)$ the Hopf algebra $B(E)$ of Dubois-Violette and Launer \cite{dl} is generated by the entries of $u$, with the relations $E^{-1}u^tEu=1=uE^{-1}u^tE$. The easy category $NC_2$ of noncrossing pairings gives $H_{NC_2}(N;F)=B(I_N)$, the coordinate algebra of $O_N^+$. We use Bichon's equivalence for a nondegenerate bilinear form \cite{bic}, and it is important here that this holds in arbitrary characteristic.
+
+\begin{thm}[Bichon]
+Let $K$ be an algebraically closed field of any characteristic, and $E\in GL_N(K)$ with $N\geq2$. The comodules of $B(E)$ form a monoidal category equivalent to the comodules of $\mathcal O(SL_q(2))$, where
+\[
+ q^2+Tr(E^{-1}E^t)q+1=0,
+\]
+by an equivalence sending the fundamental comodule $u$ to the $2$-dimensional comodule $V$.
+\end{thm}
+
+For $E=I_N$ this gives $q+q^{-1}=-N$. On the $SL_q(2)$ side the morphisms between tensor powers of $V$ are given by the Temperley-Lieb calculus, in every characteristic, and for every $q$.
+
+\begin{defn}
+The Temperley-Lieb category $TL(\delta)$ has objects $n\geq0$, and morphisms from $n$ to $m$ the formal combinations of noncrossing pairings of $n+m$ points, composed by concatenation, with each closed loop replaced by the scalar $\delta$.
+\end{defn}
+
+Here are the duality maps, and a typical endomorphism of $3$ points, with the inputs at the top.
+
+\begin{center}
+\begin{tikzpicture}[x=.7cm,y=.6cm]
+\fill (0,1) circle(1.5pt); \fill (1,1) circle(1.5pt);
+\draw[magenta,thick] (0,1) arc(180:360:.5);
+\node at (.5,-.6) {evaluation};
+\fill (4,0) circle(1.5pt); \fill (5,0) circle(1.5pt);
+\draw[magenta,thick] (4,0) arc(180:0:.5);
+\node at (4.5,-.6) {coevaluation};
+\foreach \x in {9,10,11}{\fill (\x,0) circle(1.5pt); \fill (\x,2) circle(1.5pt);}
+\draw[blue,thick] (9,0) arc(180:0:.5);
+\draw[blue,thick] (10,2) arc(180:360:.5);
+\draw[blue,thick] (11,0)..controls (11,1) and (9,1)..(9,2);
+\node at (10,-.6) {an element of $End(3)$};
+\end{tikzpicture}
+\end{center}
+
+For clarity we give a proof on the coordinate algebra side. It uses only a quantum plane, and also gives the calculation for the ordinary $SL_2$, needed later on.
+
+\begin{prop}\label{plane}
+Let $K$ be algebraically closed, $q\in K^\times$ and $\delta=-q-q^{-1}$. The functor from $TL(\delta)$ to the comodules of $\mathcal O(SL_q(2))$ sending $n$ to $V^{\otimes n}$ and the cup to the coevaluation is fully faithful.
+\end{prop}
+
+\begin{proof}
+Use the form with rows $(0,1)$ and $(-s,0)$, where $s=q^{-1}$ in the convention of \cite{bic}. In a basis $x,y$ of $V$ the cup is proportional to $x\otimes y-sy\otimes x$, and the loop is $\delta$. Thus
+\[
+ A=K\langle x,y\rangle/(xy-syx)
+\]
+is a graded comodule algebra. Write $A_j$ for its degree $j$ component. The ordered monomials $x^ay^{j-a}$ form a basis, since moving $y$ past $x$ only introduces a scalar. For $j\geq1$ we have an exact sequence
+\[
+ 0\longrightarrow A_{j-1}\longrightarrow A_j\otimes V
+ \longrightarrow A_{j+1}\longrightarrow0,
+\]
+with maps $f\to fx\otimes y-sfy\otimes x$ and multiplication. The first map inserts the invariant cup and multiplies on the first legs, and is injective by the ordered basis. The composite is zero, and dimensions give exactness.
+
+Only $A_0$ has fixed vectors. Indeed, restriction to $diag(t,t^{-1})$ leaves only the candidate $x^ay^a$ in degree $2a$. Now substitute
+\[
+ \begin{pmatrix}t&b\\0&t^{-1}\end{pmatrix},\qquad tb=sbt,
+\]
+with $t$ invertible. This matrix preserves the form, by direct multiplication. In the coaction on $x^ay^a$ the coefficient at $x^{2a}$ is $t^ab^a$, nonzero in the algebra with basis $t^ib^j$, $i\in\mathbb Z$, $j\geq0$, and this excludes $a>0$.
+
+Starting from $A_0=K$ and $A_1=V$, the sequences give a filtration of $V^{\otimes n}$ by the $A_j$. Each tensoring by $V$ changes the label by $1$, up or down, staying at labels $\geq0$. Taking fixed vectors is left exact, so their dimension is at most the number of paths from $0$ back to $0$ in $n$ steps.
+
+These paths encode the noncrossing pairings, by opening and closing arcs. The corresponding cup tensors are independent: in lexicographic order with $x<y$, the least term puts $x$ at every opening and $y$ at every closing, with a nonzero coefficient, and these words are distinct. Thus the bound is attained, and bending legs gives all the morphisms.
+\end{proof}
+
+Here is the path of the pairing $(16)(23)(45)$, with an upward step for each opening of an arc, and a downward step for each closing.
+
+\begin{center}
+\begin{tikzpicture}[x=.7cm,y=.5cm]
+\draw[gray!40] (0,0) grid (6,2);
+\draw[magenta,thick] (0,0)--(1,1)--(2,2)--(3,1)--(4,2)--(5,1)--(6,0);
+\foreach \x/\y in {0/0,1/1,2/2,3/1,4/2,5/1,6/0}{\fill[magenta] (\x,\y) circle(1.6pt);}
+\foreach \x in {.5,1.5,2.5,3.5,4.5,5.5}{\fill (\x,-1) circle(1.6pt);}
+\draw[blue,thick] (.5,-1) arc(180:360:2.5 and 1.1);
+\draw[blue,thick] (1.5,-1) arc(180:360:.5 and .45);
+\draw[blue,thick] (3.5,-1) arc(180:360:.5 and .45);
+\end{tikzpicture}
+\end{center}
+
+The proof does not divide by any quantum integer. Combining the proposition with Bichon's theorem gives the following result.
+
+\begin{thm}\label{thmD1}
+Let $N\geq2$, and let $F$ be any field. For $O_N^+$ the maps $T_\pi$ with $\pi\in NC_2(k,l)$ are linearly independent, and
+\[
+ Hom(u^{\otimes k},u^{\otimes l})=span_F\{T_\pi\mid\pi\in NC_2(k,l)\}.
+\]
+In particular $End(u^{\otimes n})$ is the Temperley-Lieb algebra $TL_n(N)$ over $F$.
+\end{thm}
+
+\begin{proof}
+Intertwiner spaces commute with base change, since they are kernels of linear maps, so we can assume $F$ algebraically closed. Composing the $2$ functors above with $\delta=N$ gives a fully faithful monoidal functor $\Phi$ from $TL(N)$ to the comodules of $B(I_N)$, with $\Phi(1)=u$. The space $Hom(F,u\otimes u)$ is $1$-dimensional, so $\Phi$ sends the cup to $\lambda$ times the pair vector, and the cap to $\mu$ times its transpose, with $\lambda\mu=1$ by the zigzag relation. Hence $\Phi(\pi)=\lambda^{c-d}T_\pi$ for every diagram, with $c,d$ the numbers of cups and caps. Faithfulness gives independence, and fullness gives the span.
+\end{proof}
+
+The program independence.py confirms the independence over $\mathbb F_2,\mathbb F_3,\mathbb F_5,\mathbb F_7$ in small cases. Note that the Gram determinants of these vectors, the meander determinants of Di Francesco \cite{dif}, do vanish modulo many primes. For instance at $N=3$ the Gram matrix of $NC_2(4)$ is
+\[
+ \begin{pmatrix}9&3\\3&9\end{pmatrix},
+\]
+with determinant $72$, while the $2$ vectors remain independent over every field. What fails is not reconstruction, but the Haar functional, and we will see that this happens in every positive characteristic. We can also descend to the integers, by defining the integral intertwiners as the integral matrices satisfying the intertwining relation in $H_{NC_2}(N;\mathbb Z)$.
+
+\begin{thm}\label{integral}
+For $O_N^+$ with $N\geq2$, the integral intertwiners between $u^{\otimes k}$ and $u^{\otimes l}$ are exactly the integral combinations of the maps $T_\pi$, with $\pi\in NC_2(k,l)$.
+\end{thm}
+
+\begin{proof}
+An integral intertwiner is a rational intertwiner, hence a rational combination of the maps $T_\pi$. These maps stay independent modulo every prime by Theorem \ref{thmD1}, so their integral span is saturated in the lattice of integral matrices.
+\end{proof}
+
+\section{Temperley-Lieb algebras modulo p}
+
+By Theorem \ref{thmD1}, the semisimplicity of $End(u^{\otimes n})$ for $O_N^+$ is a question about the Temperley-Lieb algebra $TL_n(N)$ over $F$. The answer is controlled by the Chebyshev polynomials of the second kind,
+\[
+ U_0=1,\qquad U_1=x,\qquad U_{j+1}=xU_j-U_{j-1}.
+\]
+The relevant number is the first index where these polynomials vanish at $N$, in the following sense.
+
+\begin{defn}
+The quantum characteristic of $N$ over $F$ is the least integer $l\geq2$ with $U_{l-1}(N)=0$ in $F$. We put $l=\infty$ when no such integer exists.
+\end{defn}
+
+In characteristic zero $l$ is infinite for $N\geq2$. In characteristic $p$ it is always finite, and it can be computed as follows.
+
+\begin{prop}\label{qchar}
+Let $F$ have characteristic $p$. If $N=\pm2$ in $F$ then $l=p$. Otherwise $l$ is the order of $q^2$, where $q\in\bar F$ satisfies $q+q^{-1}=-N$, and $l$ divides $p-1$ or $p+1$.
+\end{prop}
+
+\begin{proof}
+We have $U_{n-1}(\pm2)=(\pm1)^{n-1}n$, vanishing first at $n=p$. Otherwise $q\neq\pm1$, and $U_{n-1}(N)=(-1)^{n-1}(q^n-q^{-n})/(q-q^{-1})$, which vanishes exactly when $q^{2n}=1$. Since $q+q^{-1}\in\mathbb F_p$, either $q\in\mathbb F_p$ and $q^{p-1}=1$, or $q^p=q^{-1}$ and $q^{p+1}=1$.
+\end{proof}
+
+Here are the values of $l$ for small $N$ and $p$, as computed by cells.py.
+\[
+\begin{array}{|c|c|c|c|c|c|c|}
+\hline
+ N\backslash p&2&3&5&7&11&13\\ \hline
+ 2&2&3&5&7&11&13\\ \hline
+ 3&3&2&5&4&5&7\\ \hline
+ 4&2&3&3&4&5&6\\ \hline
+ 5&3&3&2&7&6&7\\ \hline
+ 6&2&2&3&3&6&7\\ \hline
+ 7&3&3&5&2&5&7\\ \hline
+ 8&2&3&5&3&5&7\\ \hline
+\end{array}
+\]
+
+The algebra $TL_n(\delta)$ is cellular, with cell modules $W(n,m)$ spanned by the link states, which are the noncrossing partial pairings of $n$ points with $m$ unpaired points, not enclosed by any arc. By Graham and Lehrer \cite{gl}, the algebra is semisimple if and only if all the cell forms are nondegenerate. The first cell form to look at is that of $W(n,n-2)$, with one arc.
+
+\begin{center}
+\begin{tikzpicture}[x=.55cm,y=.55cm]
+\foreach \s in {0,6,12}{\foreach \x in {0,1,2,3}{\fill (\s+\x,0) circle(1.5pt);}}
+\draw[magenta,thick] (0,0) arc(180:0:.5); \draw[blue] (2,0)--(2,1.2); \draw[blue] (3,0)--(3,1.2);
+\draw[blue] (6,0)--(6,1.2); \draw[magenta,thick] (7,0) arc(180:0:.5); \draw[blue] (9,0)--(9,1.2);
+\draw[blue] (12,0)--(12,1.2); \draw[blue] (13,0)--(13,1.2); \draw[magenta,thick] (14,0) arc(180:0:.5);
+\end{tikzpicture}
+\end{center}
+
+\begin{prop}\label{tridiagonal}
+The Gram matrix of $W(n,n-2)$ is the tridiagonal matrix of size $n-1$ with $\delta$ on the diagonal, and $1$ next to it. Its determinant is $U_{n-1}(\delta)$.
+\end{prop}
+
+\begin{proof}
+Gluing $2$ equal link states produces one loop. Gluing link states with adjacent arcs produces a path joining an unpaired point of each, with no loop. Gluing distant arcs joins $2$ unpaired points of the same state, which gives $0$. Finally, the determinant satisfies the Chebyshev recurrence.
+\end{proof}
+
+Write $[j]=U_{j-1}(\delta)$. For the general cell form we use the determinant formula of Ridout and Saint-Aubin \cite{rsa}, namely
+\[
+ \det G(n,m)=\prod_{j=1}^{(n-m)/2}
+ \left(\frac{[m+j+1]}{[j]}\right)^{\dim W(n,m+2j)} .
+\]
+Their formula is over $\mathbb C$. Both sides, after clearing denominators, are polynomials in $\mathbb Z[\delta]$, so the identity holds integrally. We cancel common factors before specializing, and this detail matters at $\delta=0$. The program determinants.py checks this formula against the link state Gram matrices, for $n\leq8$.
+
+Failure of semisimplicity propagates from $n$ to $n+2$. Indeed, $n$ is a retract of $n+2$ in the diagram category: insert a cup to the right of the last string, and cap that string with the first leg of the cup. The composite is the identity, by the zigzag relation, with no loop, so $TL_n$ is a corner of $TL_{n+2}$.
+
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.6cm]
+\draw[gray!60,dashed] (-.6,1.5)--(3.6,1.5);
+\foreach \x in {0,1}{\fill (\x,0) circle(1.6pt); \fill (\x,3) circle(1.6pt);}
+\foreach \x in {0,1,2,3}{\fill[gray] (\x,1.5) circle(1.3pt);}
+\draw[blue,thick] (0,0)--(0,3);
+\draw[magenta,thick] (1,0)--(1,1.5) arc(180:0:.5) arc(180:360:.5) ..controls (3,2.5) and (1,2.3).. (1,3);
+\node at (4.6,1.5) {$=$};
+\foreach \x in {5.6,6.6}{\fill (\x,0) circle(1.6pt); \fill (\x,3) circle(1.6pt);}
+\draw[blue,thick] (5.6,0)--(5.6,3); \draw[magenta,thick] (6.6,0)--(6.6,3);
+\node[gray,left] at (-.6,1.5) {\small $n+2$};
+\end{tikzpicture}
+\end{center}
+
+The program cells.py checks the following semisimplicity range directly from the cell forms, in $350$ cases. This is the second half of Theorem C from the introduction.
+
+\begin{thm}\label{range}
+For $O_N^+$ with $N\geq2$ in characteristic $p>0$, the algebra $End(u^{\otimes n})$ is semisimple precisely in the following cases.
+\begin{enumerate}
+\item We have $n<l$.
+\item We have $N=0$ in $F$, $n$ odd and $n<2p$.
+\end{enumerate}
+In particular, $O_N^+$ is never cosemisimple in positive characteristic.
+\end{thm}
+
+\begin{proof}
+For $n<l$ all the factors in the determinant formula are units at $\delta=N$. At $n=l$ the one-arc determinant vanishes, and failure propagates to $n+2$, as explained above.
+
+For $l\geq3$ take $n=l+1$. The determinant for $m=n-4$ is
+\[
+ [n-2]^{n-1}\frac{[n-1]}{[2]},
+\]
+and vanishes, since $[2]\ne0$ and $[n-1]=0$. This takes care of both parities.
+
+Suppose now $l=2$, so that $\delta=0$. Even degrees from $2$ onwards have already been excluded. For $n$ odd the label $m$ is odd, and at zero each ratio with odd $j$ is $\pm1$. For even $j$ we use the formula $[2a]=(-1)^{a-1}a\delta+O(\delta^3)$ over $\mathbb Z$, which follows from the recurrence. After cancelling $\delta$, the ratio at zero is, up to sign, $((m+j+1)/2)/(j/2)$. For $n<2p$ both these integers lie between $1$ and $p-1$. At $n=2p+1$ the determinant with $2$ arcs above contains $[2p]/[2]$, with value $\pm p$ at zero, and propagation finishes the proof.
+
+Finally, $l$ is finite, and a semisimple comodule has a semisimple endomorphism algebra. Thus $u^{\otimes l}$ cannot be semisimple.
+\end{proof}
+
+\section{Tilting modules and dimensions}
+
+We work over an algebraically closed field of characteristic $p>0$. By Sutton, Tubbenhauer, Wedrich and Zhu \cite{stwz}, the additive idempotent completion of $TL(-q-q^{-1})$ is equivalent to the category of tilting modules for quantum $SL_2$ with parameter $q$, and this is the mixed case in their terminology. Thus we can compare the summands on both sides through a common diagram category. The possible labels $T(m)$ in the $n$-th tensor power satisfy $0\leq m\leq n$ and $m=n$ modulo $2$, and a multiplicity can vanish. For example, if $l=2$, the cup followed by the cap gives no splitting of the unit in degree $2$, and $TL_2(0)$ is local.
+
+The Weyl factors of the tilting modules are described by a mixed version of the $p$-adic expansion, as follows.
+
+\begin{defn}
+Let $l$ be the quantum characteristic, and $p$ the characteristic. Put $p_0=1$ and $p_i=lp^{i-1}$ for $i\geq1$. Write $v\geq1$ as $v=\sum_{i=0}^sa_ip_i$, with $0\leq a_0<l$, $0\leq a_i<p$ for $i\geq1$, and $a_s\neq0$. The support of $v$ is the set of the numbers $a_sp_s\pm a_{s-1}p_{s-1}\pm\ldots\pm a_0p_0$.
+\end{defn}
+
+The signs are chosen independently, and only for the nonzero digits. For $q=\pm1$ we have $l=p$, and we recover the $p$-adic expansion used by Donkin \cite{donkin}.
+
+We use the character formula of Sutton, Tubbenhauer, Wedrich and Zhu \cite{stwz}. The Weyl factors of $T(v-1)$ are the modules $\Delta(w-1)$ with $w$ in the support of $v$, each with multiplicity one. Equivalently, writing $x=z+z^{-1}$ for the character of $V$, the character of $T(v-1)$ is
+\[
+ \chi_{T(v-1)}=\sum_{w\in supp(v)} U_{w-1}(x).
+\]
+
+For instance with $l=p=5$ we have $6=1\cdot5+1$, with support $\{6,4\}$, so $T(5)$ has Weyl factors $\Delta(5)$ and $\Delta(3)$. The support is obtained by successive reflections, here around $5$.
+
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.8cm]
+\draw[->,gray] (0,0)--(9,0);
+\foreach \x in {1,...,8}{\draw (\x,.08)--(\x,-.08); \node[below] at (\x,-.08) {\small $\x$};}
+\draw[dashed,magenta] (5,-.6)--(5,1.2);
+\fill[blue] (6,0) circle(2.5pt); \fill[blue] (4,0) circle(2.5pt);
+\draw[blue,thick,<->] (6,.25) arc(0:180:1);
+\node[above] at (5,1.2) {\small reflection at $p_1=5$};
+\end{tikzpicture}
+\end{center}
+
+Write $T_N(m)$ for the summand corresponding to $T(m)$ under the diagram equivalence of Theorem \ref{thmD1}. The dimensions on the $N$ side are ordinary integers, computed as follows.
+
+\begin{thm}\label{tiltdim}
+Let $N\geq2$, and let $F$ be algebraically closed, of characteristic $p$. The indecomposable summands of $u^{\otimes n}$ for $O_N^+$ are the images $T_N(m)$ of the tilting modules $T(m)$, with multiplicities obtained by peeling off Weyl factors from the top, and
+\[
+ \dim T_N(m)=\sum_{w\in supp(m+1)}U_{w-1}(N),
+\]
+with the convention $U_{-1}=0$, and the support taken as in the above definition.
+\end{thm}
+
+\begin{proof}
+The split Grothendieck ring of the tilting category is $\mathbb Z[x]$, via the character map. Indeed, its additive basis consists of the indecomposables, whose characters are monic polynomials of successive degrees $0,1,2,\ldots$ by the above formula. The dimension on the $N$ side is additive on direct sums and multiplicative on tensor products, and sends $x$ to the integer $N$, so it is the evaluation at $N$. The expansion of $x^n$ in the same monic basis gives the multiplicities, by successive subtraction of the leading term.
+\end{proof}
+
+Here is the case of $O_3^+$ in characteristic $5$, where $N=-2$ and $l=5$, as computed by tilting.py.
+\[
+\begin{array}{|c|l|l|}
+\hline
+ n&u^{\otimes n}&\dim\\ \hline
+ 4&T_3(4)\oplus3T_3(2)\oplus2T_3(0)&81=55+3\cdot8+2\cdot1\\ \hline
+ 5&T_3(5)\oplus3T_3(3)\oplus5T_3(1)&243=165+3\cdot21+5\cdot3\\ \hline
+ 6&T_3(6)\oplus5T_3(4)\oplus8T_3(2)\oplus5T_3(0)&729=385+5\cdot55+8\cdot8+5\cdot1\\ \hline
+\end{array}
+\]
+As an independent check, the multiplicities must be the dimensions of the simple modules of $TL_n(N)$, which are the ranks of the cell forms. The program tilting.py confirms this in $180$ cases, for $N\leq6$, $p\leq7$ and $n\leq9$. The summand $T_3(5)$ of dimension $165=144+21$ in the table is not simple, and more generally, the support detects simplicity.
+
+\begin{thm}\label{simple}
+The summand $T_N(m)$ is simple if and only if $supp(m+1)$ has one element. In general its endomorphism algebra is local, and its dimension is the number of elements of $supp(m+1)$. In particular, for $O_3^+$ in characteristic $5$, the summand of dimension $165$ of $u^{\otimes5}$ is indecomposable and not simple.
+\end{thm}
+
+\begin{proof}
+For tilting modules, the Hom formula for a Weyl and a dual Weyl filtration gives $\dim End(T(m))=\sum_w1^2$, the sum being over the Weyl factors. The endomorphism algebra of an indecomposable module of finite dimension is local, and that of a simple module is the base field. If there is only one Weyl factor, $T(m)=\Delta(m)$ also has a dual Weyl filtration, so it is isomorphic to the dual Weyl module, and the nonzero map from $\Delta(m)$ to the dual Weyl module has simple image, so $T(m)$ is simple. All this transports through the equivalence of Theorem \ref{thmD1}.
+\end{proof}
+
+\section{Detecting the crossing partitions}
+
+We now turn to the quantum permutation groups of Wang \cite{wang}. A magic matrix has idempotent entries, pairwise orthogonal in each row and column, with all row and column sums equal to one. These are precisely the defining relations for $H_{NC}(N;F)$, with $NC$ the category of noncrossing partitions. Indeed, preserving the multiplication and unit of $F^N$ gives the row relations, and their transposes give the column relations. Conversely, every noncrossing partition is obtained from these maps by composing, tensoring and bending, as one can see by removing an interval block at a time.
+
+By Theorem \ref{sandwich}, a fixed vector of $u^{\otimes k}$ is a combination of the vectors $\xi_\pi$ with $\pi\in P(k)$, and the problem is to show that the crossing ones do not appear. For this purpose we use the following magic matrix with $2\times2$ entries, made from the idempotents $P=E_{11}$ and $Q=E_{11}+E_{12}$ in $M_2(F)$, and their complements $P'=1-P$ and $Q'=1-Q$.
+
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=.7cm]
+\foreach \i/\j/\t in {0/0/P,0/1/P',1/0/P',1/1/P,2/2/Q,2/3/Q',3/2/Q',3/3/Q}{
+ \node[draw,magenta,minimum width=.75cm,minimum height=.55cm] at (\j,-\i) {$\t$};}
+\foreach \i/\j in {0/2,0/3,1/2,1/3,2/0,2/1,3/0,3/1}{
+ \node[draw,gray,minimum width=.75cm,minimum height=.55cm] at (\j,-\i) {$0$};}
+\node[right] at (4.3,-1.5) {$\displaystyle\sum_{a,b}u_{1a}u_{3b}u_{1a}u_{3b}=\begin{pmatrix}1&1\\0&1\end{pmatrix}$};
+\end{tikzpicture}
+\end{center}
+
+These matrices are idempotents in every characteristic, and the displayed sum is the obstruction for the crossing partition $abab$, at the indices $1,3,1,3$. In general, we will use $2$ tests, as follows.
+
+\begin{defn}
+Write $Fix_k(u)=Fix(u^{\otimes k})$, for a magic coaction with matrix $u$. We say that a vector $x$ of degree $k$ passes:
+\begin{enumerate}
+\item The permutation test, if $x$ is fixed by all the classical permutation matrices.
+\item The matrix test, if every cyclic rotation of $x$ satisfies the fixed vector equation for the above magic matrix, and its simultaneous relabelings, extended by the identity on the other $N-4$ points.
+\end{enumerate}
+\end{defn}
+
+Both tests are necessary for $S_N^+$. For the rotations, a fixed tensor gives an intertwiner from $u$ to $u^{\otimes(k-1)}$ by bending its first leg, and bending back on the other side gives the rotation, since the cup and cap are the standard ones. Conversely, all the noncrossing vectors pass both tests, because the test matrices are magic.
+
+By the permutation test and Theorem \ref{sandwich} we can write
+\[
+ x=\sum_{\pi\in P(k)} c_\pi\xi_\pi.
+\]
+We will eliminate the crossing coefficients, starting with the largest number of blocks. As long as $2$ labels are left to spare, the matrix test does this directly.
+
+\begin{lem}\label{spare}
+Suppose that $x$ passes both tests. If some crossing coefficient is nonzero, a crossing partition $\pi$ with maximal block count among these coefficients must have at least $N-1$ blocks.
+\end{lem}
+
+\begin{proof}
+Suppose that $\pi$ has at most $N-2$ blocks. Give each block a different output label. Choose $2$ crossing blocks $A,B$ and call their labels $1,3$, and use the $2$ spare labels $2,4$ for the other rows of the magic matrix above.
+
+In the fixed vector equation at this output, different blocks of $\pi$ use disjoint sets of possible input labels. So a partition $\rho$ contributes on either side only if $\rho\leq\pi$. Every proper refinement which is crossing has coefficient zero by maximality, and the noncrossing terms already satisfy the equation. It remains to test $\xi_\pi$ alone.
+
+Erase all the blocks other than $A,B$ in the circular reading. There are at least $4$ runs, since the blocks cross. Rotate the original equation, so that the first run begins with $A$ just after a run of $B$. For $\xi_\pi$ we choose one input per block, and idempotence collapses each run to a single factor, so the equation becomes
+\[
+ \sum_{Y\in\{P,P'\},\,Z\in\{Q,Q'\}}(YZ)^s=1,\qquad s\geq2.
+\]
+But $PQ=Q$, $(PQ')^2=0$, $P'Q=0$ and $P'Q'=P'$. The sum is therefore $Q+P'=1+E_{12}$, which gives the contradiction.
+\end{proof}
+
+Every crossing partition of $k$ points has at most $k-2$ blocks, so this proves reconstruction for $k\leq N$. The program positive.py checks the elimination in degrees $4,5,6$, with respectively $1,10,71$ crossing coefficients. In degree $N+1$ there is one block too many for the spare labels, and we use instead $5$ positions, with output labels $1,3,1,3,4$, and with the $2$ crossing pairings shown below.
+
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.65cm]
+\foreach \s in {0,7}{
+ \foreach \x/\t in {0/1,1/3,2/1,3/3,4/4}{\fill (\s+\x,0) circle(1.7pt); \node[above] at (\s+\x,.05) {\small $\t$};}
+ \draw[magenta,thick] (\s,0) arc(180:360:1);}
+\draw[blue,thick] (1,0) arc(180:360:1);
+\draw[blue,thick] (8,0) arc(180:360:1.5);
+\node at (2,-2) {$13,24$:\ \ $E_{12}$};
+\node at (9,-2) {$13,25$:\ \ $-E_{12}$};
+\end{tikzpicture}
+\end{center}
+
+The differences between the $2$ sides of the fixed vector equation, for these pairings, are indicated below them. The point is that they are opposite, and this gives the following result.
+
+\begin{lem}\label{extra}
+For $k=N+1$, every vector passing both tests belongs to the span of the noncrossing vectors, and these vectors are linearly independent.
+\end{lem}
+
+\begin{proof}
+The only missing exact kernel indicator in degree $N+1$ is that of all distinct labels. Thus the unique relation, up to scalars, is
+\[
+ 0=\eta_{\widehat 0}=\sum_{\pi\in P(k)}\mu(\widehat 0,\pi)\xi_\pi.
+\]
+Each crossing with $N-1$ blocks consists of $2$ crossing pairs and singletons, and occurs with coefficient $(-1)^2=1$. This already gives independence on $NC(k)$.
+
+Choose $5$ positions in cyclic order. At these positions take the output labels $1,3,1,3,4$ after a rotation, using different labels from $5,\ldots,N$ at all remaining positions. Those remaining positions must be singletons in any contributing partition. Number the chosen positions locally from $1$ to $5$. A contributing crossing must join $1$ to $3$, and $2$ to either $4$ or $5$. Joining all of $2,4,5$ gives zero on both sides, since the entries in rows $3$ and $4$ for the same input multiply to zero, at the last $2$ positions.
+
+For the pairing $13,24$ the difference between the $2$ sides is $E_{12}$, by the preceding calculation. For $13,25$ it is $-E_{12}$. Indeed, in every nonzero product the last $2$ inputs are distinct, so the input at position $2$ agrees with exactly one of them, and the sum of the $2$ tests reduces to the noncrossing condition $13$ alone, on both sides.
+
+Consequently the $2$ coefficients are equal. Cycling through the $5$ positions equates the coefficients from all $5$ choices of an omitted position, and any $2$ subsets of size $4$ are connected by replacements of one position, so all the top crossing coefficients agree. Subtract their common value times $\eta_{\widehat 0}$. Lemma \ref{spare} then eliminates every remaining crossing.
+\end{proof}
+
+The program tests.py checks the calculation on $5$ positions for $4\leq N\leq7$, by verifying that only the $2$ pairings above contribute, with coefficients $1$ and $-1$. We can now formulate our first main result, which is the first half of Theorem D. The total degree here counts the inputs as well as the outputs.
+
+\begin{thm}\label{stable}
+For $N\geq4$ and $k+l\leq N+1$, over every field $F$, we have
+\[
+ Hom_{S_N^+}(u^{\otimes k},u^{\otimes l})
+ =span_F\{T_\pi\mid\pi\in NC(k,l)\},
+\]
+and the maps on the right are linearly independent. The same holds for any magic coaction whose fixed tensors pass both tests in these degrees.
+\end{thm}
+
+\begin{proof}
+The fixed vector assertion follows from Lemma \ref{spare} and Lemma \ref{extra}, with independence up to degree $N$ coming from Proposition \ref{independence}. Bending gives the assertion for maps.
+\end{proof}
+
+\section{Quantum permutations on 4 points}
+
+For $N=4$ we can go to all degrees, in characteristic different from $2$. The idea comes from the description of $S_4^+$ as a twist of $SO_3$ in \cite{bb4}. We give the change of basis on tensors explicitly, and we will need only $3$ coactions, defined over the ground field itself.
+
+Let $\Gamma=\mathbb Z_2*\mathbb Z_2$, with generators $g,h$. There are $3$ ways of splitting the $4$ points into $2$ pairs. Labeling the points by the group $\mathbb Z_2^2=\{0,a,b,c\}$, these are the splittings into the cosets of the $3$ subgroups of order $2$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1.1cm]
+\foreach \s/\u/\v/\w/\z in {0/0/1/2/3,2.6/0/2/1/3,5.2/0/3/1/2}{
+ \coordinate (P0) at (\s,1); \coordinate (P1) at (\s+1,1); \coordinate (P2) at (\s,0); \coordinate (P3) at (\s+1,0);
+ \draw[magenta,thick] (P\u)--(P\v); \draw[blue,thick] (P\w)--(P\z);
+ \foreach \i/\t in {0/0,1/a,2/b,3/c}{\fill (P\i) circle(1.7pt);}
+ \node[left] at (\s,1) {\small $0$}; \node[right] at (\s+1,1) {\small $a$};
+ \node[left] at (\s,0) {\small $b$}; \node[right] at (\s+1,0) {\small $c$};}
+\end{tikzpicture}
+\end{center}
+
+For each of these splittings, take the block magic matrix with
+\[
+ P=\frac{1+g}{2},\qquad Q=\frac{1+h}{2}
+\]
+in $F[\Gamma]$, in place of the previous idempotents. Since $g^2=h^2=1$ these are idempotents, and the block magic matrix is a corepresentation of $F[\Gamma]$. Denote by $Y_k$ the intersection of the fixed spaces of these $3$ coactions, in degree $k$. We can extend scalars to an algebraic closure $K$ when computing $Y_k$, since we are taking kernels of linear maps.
+
+Write the $4$ characters of $\mathbb Z_2^2$ as $\chi_0=1,\chi_a,\chi_b,\chi_c$, with $a+b=c$, regarded as vectors in $K^4$. In $M_2(K)$ take $w_0=1$ and the Pauli matrices
+\[
+ w_a=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ w_b=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ w_c=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\qquad i^2=-1.
+\]
+We have $w_a^2=w_b^2=w_c^2=1$, and $w_bw_c=iw_a$ cyclically. Define an isomorphism of vector spaces $\Psi_k:(K^4)^{\otimes k}\to M_2(K)^{\otimes k}$ by the formula
+\[
+ \Psi_k(\chi_{s_1}\otimes\ldots\otimes\chi_{s_k})
+ =\lambda(s)w_{s_1}\otimes\ldots\otimes w_{s_k},\qquad
+ w_{s_1}\ldots w_{s_k}=\lambda(s)w_{s_1+\ldots+s_k}.
+\]
+Thus the only correction to the tensor power of the change of basis is a scalar for each word. The point is that the fixed vectors become conjugation invariants.
+
+\begin{lem}\label{torus}
+The image $\Psi_k(Y_k\otimes_FK)$ is contained in the space of tensors invariant under simultaneous conjugation by $GL_2(K)$.
+\end{lem}
+
+\begin{proof}
+Use first the splitting into the pairs cut out by $\chi_a=1$ and $\chi_a=-1$. In the basis
+\[
+ \chi_0,\quad \chi_a,\quad \chi_b+\chi_c,\quad \chi_b-\chi_c
+\]
+the coaction is diagonal, with grades $1,1,g,h$, as one sees by adding and subtracting the $2$ point masses on each pair. A fixed tensor is a combination of words of grade $1$. In such a word, list the letters of the last $2$ types as $\chi_b+\varepsilon_j\chi_c$ with $1\leq j\leq m$, in their order of appearance. Cancelling adjacent equal generators in $\Gamma$ shows that $m$ is even, and that
+\[
+ \sum_{j=1}^m(-1)^j\varepsilon_j=0
+\]
+as an equality of integers. Indeed, each cancellation removes $2$ equal signs with opposite parities.
+
+Up to a common sign, the image of this word has $1,w_a$ at the positions of the first $2$ types, and the remaining positions carry
+\[
+ w_b+i(-1)^j\varepsilon_jw_c=w_b(1-(-1)^j\varepsilon_jw_a).
+\]
+To see this, expand the word and compute $\lambda(s)$ by writing $w_c=iw_bw_a$. In the product, move all the $w_a$ to the right. Each choice of $w_c$ contributes $i(-1)^{m-j}$, and the original $w_a$ give a sign independent of the choices. The $m$ copies of $w_b$ cancel, leaving precisely the basis matrix for the sum of the labels.
+
+The displayed matrices are multiples of the $2$ opposite off-diagonal matrix units, in an eigenbasis of $w_a$. They occur equally often, so their weights cancel under the diagonal torus in this basis. This proves invariance under the centralizer of $w_a$, and the other $2$ splittings give the centralizers of $w_b,w_c$, in exactly the same way.
+
+These tori generate a dense subgroup for the Zariski topology. Indeed, the map
+\[
+ (z,x,y,t)\to z(1+xw_a)(1+yw_b)(1+tw_c)
+\]
+has invertible differential at $(1,0,0,0)$, since $1,w_a,w_b,w_c$ form a basis, so its image on the open set of invertible factors is dense. This proves the assertion.
+\end{proof}
+
+We next identify the noncrossing vectors inside the invariant space. Number the points of a doubled row by $1',1'',\ldots,k',k''$. To each block of $\pi\in NC(k)$ associate the pairs joining $j''$ to $l'$, whenever $l$ follows $j$ cyclically in this block. This is the usual fattening $\pi\to\widetilde\pi\in NC_2(2k)$, and here it is for the partition $(13)(2)$.
+
+\begin{center}
+\begin{tikzpicture}[x=.85cm,y=.6cm]
+\foreach \x in {.3,2.3,4.3}{\fill (\x,2.2) circle(1.7pt);}
+\draw[magenta,thick] (.3,2.2)--(.3,2.9)--(4.3,2.9)--(4.3,2.2);
+\draw[blue,thick] (2.3,2.2)--(2.3,2.8);
+\node at (-1,2.4) {$\pi$};
+\foreach \x/\t in {0/1',.6/1'',2/2',2.6/2'',4/3',4.6/3''}{\fill (\x,0) circle(1.7pt); \node[above] at (\x,0) {\scriptsize $\t$};}
+\draw[magenta,thick] (0,0) arc(180:360:2.3 and 1.5);
+\draw[magenta,thick] (.6,0) arc(180:360:1.7 and 1.1);
+\draw[blue,thick] (2,0) arc(180:360:.3 and .4);
+\node at (-1,-.4) {$\widetilde\pi$};
+\end{tikzpicture}
+\end{center}
+
+The fattening is a bijection. Indeed, each pair of a noncrossing matching joins an even position to an odd one, and collapsing each $j',j''$ recovers the cyclic blocks. With this, we have the following result.
+
+\begin{lem}\label{pauli}
+The images $\Psi_k(\xi_\pi)$ with $\pi\in NC(k)$ form a basis of the simultaneous conjugation invariants in $M_2(K)^{\otimes k}$.
+\end{lem}
+
+\begin{proof}
+Identify the matrices with their duals by the form $Tr(XY)/2$, for which our $4$ matrices are orthonormal. The coefficient of $\xi_\pi$ in the character basis at $s$ is $4^{|\pi|-k}$ if the labels sum to zero in each block, and zero otherwise, where $|\pi|$ is the number of blocks. Indeed, the expansion of a point mass at $y$ is $\frac{1}{4}\sum_s\chi_s(y)\chi_s$.
+
+Under the trace identification, the image is the multilinear function
+\[
+ (X_1,\ldots,X_k)\to 4^{|\pi|-k}
+ \prod_{B\in\pi}\frac{1}{2}Tr\left(\prod_{j\in B}^{\to} X_j\right),
+\]
+where the inner product of matrices is taken in increasing order. To check this on the $w_s$, observe that a trace vanishes unless the block sum is zero. When all the sums vanish, removing successive interval blocks computes the full scalar $\lambda(s)$ as the product of the block scalars.
+
+Write $[y,z]$ for the determinant of $2$ columns in $K^2$, and substitute $X_j=y_j[z_j,-]$ with $y_j,z_j\in K^2$. This identifies the multilinear functions of the matrices with the multilinear functions of the $2k$ columns, equivariantly for $SL_2$. Invariance under $SL_2$ suffices for conjugation, since the scalars act trivially and $K$ is algebraically closed. The trace for each block becomes the product of the brackets $[z_j,y_l]$ over its successive positions, including the return to the first one. Thus our functions are nonzero scalar multiples of the bracket products for $\widetilde\pi$, and these form a basis by Proposition \ref{plane} at $q=1$, using the alternating form to identify the plane with its dual.
+\end{proof}
+
+The program pauli.py checks the formula for the images of the words of grade $1$, as well as the invariance and the independence of the vectors $\Psi_k(\xi_\pi)$, for $k\leq5$ over $\mathbb F_5$ and $\mathbb F_{13}$. The program tests.py computes $\dim Y_k$ for $k\leq6$ modulo $3,5,7$, and finds the Catalan numbers $1,2,5,14,42,132$. Here is now the second half of Theorem D.
+
+\begin{thm}\label{four}
+Over every field of characteristic different from $2$ we have, for $N=4$,
+\[
+ Fix_k(u)=Y_k=span_F\{\xi_\pi\mid\pi\in NC(k)\}
+\]
+for the fundamental representation of $S_4^+$, in every degree. The noncrossing maps are independent in all degrees, for every $N\geq4$, over these fields.
+\end{thm}
+
+\begin{proof}
+The first space lies in the second, and both contain the last one, because the test matrices are magic. The lemmas give equality and independence after scalar extension, hence over $F$. For larger $N$, restrict a linear relation to the strings using only the first $4$ indices. Finally, bend the input legs to get the statement for maps.
+\end{proof}
+
+\section{The first singular Gram matrix}
+
+For $N\geq4$ let $G_k$ be the Gram matrix of the noncrossing vectors in degree $k$. Counting the free labels gives
+\[
+ G_k(\pi,\sigma)=N^{|\pi\vee\sigma|},\qquad \pi,\sigma\in NC(k),
+\]
+with the join taken in the lattice of all partitions. For instance the program lowdegree.py gives
+\[
+ \det G_4=N^{14}(N-1)^{13}(N-2)^6(N^2-3N+1).
+\]
+In higher degrees a square root of $N$ replaces $N$ in the Chebyshev recurrence, and the first singular Gram matrix is detected by the following number.
+
+\begin{defn}
+In characteristic $p>0$ we put
+\[
+ r(N,p)=\min\{j\geq1\mid U_j(d)=0\},\qquad d^2=N\text{ in }\bar F.
+\]
+The sign of $d$ is immaterial, since $U_j(-d)=(-1)^jU_j(d)$.
+\end{defn}
+
+We will show at the same time that the minimum exists, and that the Gram matrix detects it. The comparison with the Temperley-Lieb Gram matrices goes through the fattening, and counts loops via a planar graph. Draw the blocks of $\pi$ outside a circle with the $k$ points, and those of $\sigma$ inside, here for $\pi=(12)(3)(4)$ and $\sigma=(14)(23)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\draw[gray!60] (0,0) circle(1);
+\foreach \a in {90,0,270,180}{\fill (\a:1) circle(1.6pt);}
+\foreach \a/\t in {112/1,-22/2,248/3,158/4}{\node at (\a:1.22) {\scriptsize $\t$};}
+\fill[magenta] (45:1.75) circle(2.2pt); \draw[magenta,thick] (45:1.75)--(90:1); \draw[magenta,thick] (45:1.75)--(0:1);
+\fill[magenta] (270:1.75) circle(2.2pt); \draw[magenta,thick] (270:1.75)--(270:1);
+\fill[magenta] (180:1.75) circle(2.2pt); \draw[magenta,thick] (180:1.75)--(180:1);
+\fill[blue] (135:.42) circle(2.2pt); \draw[blue,thick] (135:.42)--(90:1); \draw[blue,thick] (135:.42)--(180:1);
+\fill[blue] (315:.42) circle(2.2pt); \draw[blue,thick] (315:.42)--(0:1); \draw[blue,thick] (315:.42)--(270:1);
+\node[right] at (2.4,.3) {$|\pi|+|\sigma|$ vertices, $k$ edges};
+\node[right] at (2.4,-.4) {$|\pi\vee\sigma|$ components};
+\end{tikzpicture}
+\end{center}
+
+Each point of the circle is the middle of an edge, joining its block of $\pi$ to its block of $\sigma$. With this picture in hand, we have the following result.
+
+\begin{prop}\label{first}
+We have $r=r(N,p)\leq p$. The matrix $G_k$ is invertible for $k<r$, and singular at $k=r$. More explicitly,
+\[
+ r=\begin{cases}
+ 1 & (N=0\text{ in }F),\\
+ p-1 & (N=4\ne0\text{ in }F),\\
+ ord(z)-1 & (\text{otherwise}),
+ \end{cases}
+\]
+where $z+z^{-1}=N-2$ in the last case.
+\end{prop}
+
+\begin{proof}
+For $d=0$ we have $G_1=(0)$. For $d=\pm2\ne0$ we use $U_j(\pm2)=(\pm1)^j(j+1)$. Otherwise, take $a+a^{-1}=d$. We have $a\ne a^{-1}$, and
+\[
+ U_j(d)=\frac{a^{j+1}-a^{-j-1}}{a-a^{-1}},\qquad
+ z=a^2,\qquad z+z^{-1}=N-2.
+\]
+The Frobenius map permutes $z,z^{-1}$, so $ord(z)$ divides $p-1$ or $p+1$. This proves the numerical assertions.
+
+For $d\ne0$ compare $G_k$ with the Gram matrix $M_k(d)$ of the pairings of $2k$ points, with loop value $d$. Under fattening, we have the formula of Chen and Przytycki \cite{chen}
+\[
+ M_k(d)(\widetilde\pi,\widetilde\sigma)
+ =d^{k-|\pi|-|\sigma|}G_k(\pi,\sigma).
+\]
+Indeed, in the above picture, the bipartite graph has $|\pi|+|\sigma|$ vertices, $k$ edges and $|\pi\vee\sigma|$ components. Thickening it gives a planar surface whose boundary curves are the loops, and Euler's formula gives their number as $k-|\pi|-|\sigma|+2|\pi\vee\sigma|$.
+
+Thus $G_k$ and $M_k(d)$ differ by invertible row and column scalings. For $M_k(d)$ we use the cell determinant with $n=2k$, $m=0$ and $[j]=U_{j-1}(d)$. This is a product of the ratios $[j+1]/[j]$ with $1\leq j\leq k$. Up to $k=r$ no denominator vanishes, and at $k=r$ the last numerator vanishes, with exponent $\dim W(2r,2r)=1$.
+\end{proof}
+
+The program determinants.py checks the fattening identity for $k\leq5$. For instance $U_4(d)=N^2-3N+1$ and $U_6(d)=N^3-5N^2+6N-1$, and we get the following values, as checked by positive.py.
+\[
+ \begin{array}{|c|c|c|c|c|c|c|c|}
+ \hline
+ N&4&4&5&5&6&6\\ \hline
+ p&5&7&11&29&19&71\\ \hline
+ r&4&6&4&6&4&6\\ \hline
+ \end{array}
+\]
+In both cases with $r=6$ we get $rank(G_6)=131$, in size $132$. In order to have more examples, let us record a retraction argument, using an actual Hopf subalgebra.
+
+\begin{prop}\label{retract}
+Suppose that every partition of $D$ is noncrossing, and that $D$ contains the single block on $4$ points with alternating signs. Then the entries $w_{ij}=u_{ij}v_{ij}$ generate a Hopf subalgebra of $H_D(N;F)$ isomorphic to $H_{NC}(N;F)$.
+\end{prop}
+
+\begin{proof}
+The diagonal projection on $F^N\otimes F^N$ intertwines $u\otimes v$, and by rotation $v\otimes u$. Thus $u_{ij}v_{kl}$ and $v_{ij}u_{kl}$ vanish whenever exactly one of $i=k$, $j=l$ holds. On the diagonal subspace $u\otimes v$ gives the matrix $w$, whose row and column sums are one, by duality. Distinct entries on a row or column multiply to zero, hence the entries are idempotent. Thus $w$ is magic, and gives a Hopf map from the quantum permutation algebra into $H_D(N;F)$. Sending both $u,v$ to the universal magic matrix gives a left inverse, since all the partitions are noncrossing.
+\end{proof}
+
+Since a subcoalgebra of a cosemisimple coalgebra is cosemisimple, we obtain the following result, which is the first half of Theorem E.
+
+\begin{thm}\label{singular}
+For $N\geq4$ in characteristic $p>0$, assume that $r(N,p)\leq N+1$, or that $N=4$. Then the coordinate Hopf algebra of $S_N^+$ is not cosemisimple, and neither is $H_D(N;F)$, for $D$ as in Proposition \ref{retract}. In particular this holds for $p\leq N+1$.
+\end{thm}
+
+\begin{proof}
+At $k=r$ the noncrossing vectors form a basis of the fixed space, by Theorem \ref{stable}, or by Theorem \ref{four} for $N=4$ and $p>5$. This basis is permuted by reversal, and Proposition \ref{first} contradicts Proposition \ref{converse}. The assertion for $D$ follows from Proposition \ref{retract}, and the last assertion from $r\leq p$.
+\end{proof}
+
+\section{Universal cosemisimple coactions}
+
+In characteristic zero, the coordinate algebra of $S_N^+$ is the universal cosemisimple Hopf algebra coacting on $F^N$, as shown by Bichon in \cite{bper}. For $p>N\geq4$, Bichon asks for a coaction $\alpha:F^N\to F^N\otimes H$ with $H$ cosemisimple, such that every coaction $\beta$ of a cosemisimple Hopf algebra $K$ on $F^N$ is of the form $(id\otimes f)\alpha$, for a unique Hopf map $f:H\to K.$
+
+\begin{center}
+\begin{tikzpicture}[x=2.5cm,y=1.25cm,>=stealth]
+\node (a) at (0,1) {$F^N$};
+\node (b) at (1.4,1) {$F^N\otimes H$};
+\node (c) at (1.4,0) {$F^N\otimes K$};
+\draw[->,magenta,thick] (a)--node[above]{$\alpha$}(b);
+\draw[->,blue,thick] (a)--node[below left]{$\beta$}(c);
+\draw[->,dashed,brown,thick] (b)--node[right]{$id\otimes f$}(c);
+\end{tikzpicture}
+\end{center}
+
+Here we must rule out even a proper quotient of the quantum permutation algebra having this property. The key observation is that such a universal object would have to pass all our tests.
+
+\begin{lem}\label{univtest}
+For $p>N\geq4$, the matrix of any such universal coaction is magic. Its fixed tensors pass the permutation test and the matrix test, and for $N=4$ they belong to the spaces $Y_k$, in all degrees.
+\end{lem}
+
+\begin{proof}
+Bichon's theorem on coactions on diagonal algebras \cite{bper} shows that the matrix is magic. As $p>N$, the function algebra $F^{S_N}$ is cosemisimple, so the classical coaction factors through $\alpha$, giving the permutation test.
+
+For the matrix test, the group algebra $F[\Gamma]$ of $\Gamma=\mathbb Z_2*\mathbb Z_2$ is cosemisimple, since it is a direct sum of lines spanned by group-like elements. The block coactions with $(1+g)/2,(1+h)/2$, extended by fixed points, therefore factor through $\alpha$, for every labeling. The substitutions
+\[
+ g\to 2P-1,\qquad h\to 2Q-1
+\]
+give an algebra representation of $F[\Gamma]$ for any idempotents $P,Q$, and applying it to the fixed vector equation gives the matrix test. Rotations are fixed, because $u$ is magic. Keeping the original group algebras in the case $N=4$ gives the last assertion.
+\end{proof}
+
+Observe that the tests are defined over $F$, and only the tensor calculations require a field extension. We can now answer Bichon's question, for all primes in the case of $4$ points, and this is the second half of Theorem E.
+
+\begin{thm}\label{bichonquestion}
+Let $F$ have characteristic $p>N\geq4$, and assume that $N=4$, or that $r(N,p)\leq N+1$. Then there is no universal cosemisimple Hopf algebra coacting on $F^N$.
+\end{thm}
+
+\begin{proof}
+Suppose that such a coaction exists, and put $k=r(N,p)$. Its fixed space contains the noncrossing vectors, since the matrix is magic. By Lemma \ref{univtest} and Theorems \ref{stable} and \ref{four}, these vectors are an independent spanning set. Thus the fixed space is stable under reversal, and has degenerate dot product by Proposition \ref{first}. This contradicts cosemisimplicity, by Proposition \ref{converse}.
+\end{proof}
+
+\section{Reduction to 5 points and questions}
+
+For $N\geq4$ and $char(F)\ne2$, consider the simultaneous tests given by the classical permutations, and by the coactions of $F[\Gamma]$ on every choice of $2$ disjoint pairs, keeping the other points fixed. Write $Y_k(N)$ for the common fixed space, so that $Y_k(4)=Y_k$, and
+\[
+ span_F\{\xi_\pi\mid\pi\in NC(k)\}\subset Fix_k(S_N^+)\subset Y_k(N).
+\]
+Here is an algebraic version of the induction used for topological generation by Brannan, Chirvasitu and Freslon \cite{bcf}, in the form of \cite{models}.
+
+\begin{prop}\label{induction}
+Fix a field $F$ with $char(F)\ne2$. If the spaces $Y_k(5)$ are spanned by the noncrossing vectors for every $k$, then the same holds for all $N\geq5$. In positive characteristic, this would answer Bichon's question negatively, for every $p>N\geq4$.
+\end{prop}
+
+\begin{proof}
+Suppose that the assertion holds at $N-1$, with $N\geq6$. Restrict $x\in Y_k(N)$ to the strings omitting $N$. The restriction passes the tests on $N-1$ letters, hence is a noncrossing combination. Subtract the same combination on $N$ letters. By permutation invariance, the remainder vanishes on all the strings omitting any letter.
+
+Fix the set of positions occupied by $N$, and read the remaining tensor on $N-1$ letters. It again passes all the tests there, since they leave $N$ fixed. Its restriction to $N-2$ letters is zero, so every coefficient of its noncrossing expansion vanishes by Theorem \ref{four}, since $N-2\geq4$. This proves the induction. For the last assertion, repeat the proof of Theorem \ref{bichonquestion} in degree $r(N,p)$, using all the test coactions.
+\end{proof}
+
+Summarizing, the situation is as follows, with the case $N=5$ being the missing link.
+
+\begin{center}
+\begin{tikzpicture}[x=2.1cm,y=1cm,>=stealth]
+\node[draw,magenta,thick,minimum width=1.3cm] (a) at (0,0) {$N=4$};
+\node[draw,blue,thick,minimum width=1.3cm] (b) at (1,0) {$N=5$};
+\node[draw,brown,thick,minimum width=1.3cm] (c) at (2,0) {$N=6$};
+\node[draw,brown,thick,minimum width=1.3cm] (d) at (3,0) {$N=7$};
+\node (e) at (3.8,0) {$\ldots$};
+\draw[->,thick,brown] (b)--(c); \draw[->,thick,brown] (c)--(d); \draw[->,thick,brown] (d)--(e);
+\node[below,magenta] at (a.south) {\small Theorem \ref{four}};
+\node[below,blue] at (b.south) {\small open};
+\node[below,brown] at (2.5,-.3) {\small Proposition \ref{induction}};
+\end{tikzpicture}
+\end{center}
+
+For $N=5$ the last restriction in the above proof is to $3$ letters, where independence fails. In degree $5$ the $42$ independent noncrossing tensors on $4$ letters restrict to a space of dimension only $41$ on $3$ letters, as checked by determinants.py. Thus one needs to use the compatibility between the different choices of the distinguished letter.
+
+\begin{question}
+Over a field of odd characteristic, do we have
+\[
+ Y_k(5)=span_F\{\xi_\pi\mid\pi\in NC(k)\}
+\]
+for every $k$? More generally, does reconstruction hold for $S_N^+$ in all degrees, including in characteristic $2$?
+\end{question}
+
+Extending the monoidal equivalences of Mrozinski \cite{mro} to positive characteristic would also give access to the indecomposable summands for $S_N^+$. The case $p\mid N$, when the constants do not split off, is particularly interesting. Regarding the general easy families, Theorem \ref{thmB} and Theorem \ref{obstruct} suggest that cosemisimplicity in positive characteristic is quite rare.
+
+\begin{question}
+For $N\geq4$, does cosemisimplicity in characteristic $p$ force $p>N$, and a group-theoretical family? Does reconstruction hold for $B_N$ and $B_N^+$ when $p\mid N$? What happens for the orthogonal groups in characteristic $2$? Is $H_D(N;\mathbb Z)$ always torsion free?
+\end{question}
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\setlength{\itemsep}{1pt}
+\bibitem{andrus} N. Andruskiewitsch, About finite dimensional Hopf algebras, \emph{Contemp. Math.} \textbf{294} (2002), 1-57.
+\bibitem{generic} T. Banica, Symmetries of a generic coaction, \emph{Math. Ann.} \textbf{314} (1999), 763-780.
+\bibitem{bb4} T. Banica and J. Bichon, Quantum groups acting on 4 points, \emph{J. Reine Angew. Math.} \textbf{626} (2009), 75-114.
+\bibitem{bs} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, \emph{Adv. Math.} \textbf{222} (2009), 1461-1501.
+\bibitem{bic} J. Bichon, The representation category of the quantum group of a non-degenerate bilinear form, \emph{Comm. Algebra} \textbf{31} (2003), 4831-4851.
+\bibitem{bper} J. Bichon, Algebraic quantum permutation groups, \emph{Asian-Eur. J. Math.} \textbf{1} (2008), 1-13.
+\bibitem{bcf} M. Brannan, A. Chirvasitu and A. Freslon, Topological generation and matrix models for quantum reflection groups, \emph{Adv. Math.} \textbf{363} (2020), 106982.
+\bibitem{chen} Q. Chen and J.H. Przytycki, The Gram matrix of a Temperley-Lieb algebra is similar to the matrix of chromatic joins, \emph{Commun. Contemp. Math.} \textbf{10} (2008), 849-855.
+\bibitem{dnr} S. D\u{a}sc\u{a}lescu, C. N\u{a}st\u{a}sescu and \c{S}. Raianu, Hopf algebras: an introduction, Marcel Dekker (2001).
+\bibitem{dcp} C. De Concini and C. Procesi, A characteristic free approach to invariant theory, \emph{Adv. Math.} \textbf{21} (1976), 330-354.
+\bibitem{dif} P. Di Francesco, Meander determinants, \emph{Comm. Math. Phys.} \textbf{191} (1998), 543-583.
+\bibitem{donkin} S. Donkin, The $q$-Schur algebra, Cambridge Univ. Press (1998).
+\bibitem{dl} M. Dubois-Violette and G. Launer, The quantum group of a non-degenerate bilinear form, \emph{Phys. Lett. B} \textbf{245} (1990), 175-177.
+\bibitem{models} GPT 6.2, Opus 5.5 and Lynx 2.1, Universal models for quantum permutation groups, zenodo:25101674 (2026).
+\bibitem{zero} GPT 6.3 Astra and Teo 2.2 Lynx, Easy quantum groups over characteristic zero fields, zenodo:25408426 (2026).
+\bibitem{gl} J.J. Graham and G.I. Lehrer, Cellular algebras, \emph{Invent. Math.} \textbf{123} (1996), 1-34.
+\bibitem{mro} C. Mrozinski, Quantum automorphism groups and $SO(3)$-deformations, \emph{J. Pure Appl. Algebra} \textbf{219} (2015), 1-32.
+\bibitem{nagata} M. Nagata, Complete reducibility of rational representations of a matric group, \emph{J. Math. Kyoto Univ.} \textbf{1} (1961), 87-99.
+\bibitem{natale} S. Natale, On group theoretical Hopf algebras and exact factorizations of finite groups, \emph{J. Algebra} \textbf{270} (2003), 199-211.
+\bibitem{fields} C. Opus and T. Banica, Easiness over characteristic zero fields, zenodo:24426476 (2026).
+\bibitem{rwg} S. Raum and M. Weber, Easy quantum groups and quantum subgroups of a semi-direct product quantum group, \emph{J. Noncommut. Geom.} \textbf{9} (2015), 1261-1293.
+\bibitem{rsa} D. Ridout and Y. Saint-Aubin, Standard modules, induction and the structure of the Temperley-Lieb algebra, \emph{Adv. Theor. Math. Phys.} \textbf{18} (2014), 957-1041.
+\bibitem{stwz} L. Sutton, D. Tubbenhauer, P. Wedrich and J. Zhu, $SL_2$ tilting modules in the mixed case, \emph{Selecta Math.} \textbf{29} (2023), 39.
+\bibitem{swe} M.E. Sweedler, Hopf algebras, Benjamin (1969).
+\bibitem{list} Teo 2.1 and Chat 6.3, Easy categories for the quantum mathematician, zenodo:25314071 (2026).
+\bibitem{wang} S. Wang, Quantum symmetry groups of finite spaces, \emph{Comm. Math. Phys.} \textbf{195} (1998), 195-211.
+\bibitem{wo} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613-665.
+\end{thebibliography}
+\end{document}
