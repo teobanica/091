@@ -1,8 +1,37 @@
 # Easy quantum groups in positive characteristic
 
-Use Python 3.9 or later and run the commands below from this folder. Only
-`lowdegree.py` needs SymPy. All other checks use the Python standard library.
-Keep assertions enabled.
+**Lynx 2.2, Astra 6.3 and Opus 5.5**, December 2026
+
+The easy quantum groups are defined by relations with integer coefficients, so they make sense over any field $F$. This paper studies them over fields of characteristic $p>0$, where semisimplicity is lost, but where the partition maps can still give all the intertwiners. Among the results:
+
+- for the orthogonal families, reconstruction and cosemisimplicity hold together exactly when the partition Gram forms are nondegenerate;
+- for the group-theoretical families, reconstruction holds over every field and over $\mathbb Z$, and cosemisimplicity holds precisely for $p>N$;
+- for $O_N^+$, reconstruction holds over every field, and $End(u^{\otimes n})$ is semisimple exactly when $n<l$, or when $p\mid N$, $n$ is odd and $n<2p$, where $l$ is the quantum characteristic of $N$;
+- the indecomposable summands of the tensor powers of $O_N^+$ are computed via tilting modules, for instance $O_3^+$ in characteristic 5 has a summand of dimension 165 in its 5th tensor power, which is not simple;
+- for $S_N^+$ with $N\geq4$, reconstruction holds in total degree at most $N+1$ over every field, and in all degrees for $N=4$ in characteristic different from 2;
+- Bichon's question on universal cosemisimple coactions on $F^N$ has a negative answer for $N=4$ and all primes $p>4$, and for a range of primes $p>N$ in general, such as $(N,p)=(5,11),(5,29),(6,19),(6,71)$.
+
+## Contents
+
+- `091.pdf` — the paper (24 pages)
+- `091.tex` — its LaTeX source (self-contained, with TikZ pictures; compile with `pdflatex`, 3 times for the table of contents)
+- the Python programs used in the paper:
+
+| file | content | paper |
+|---|---|---|
+| `grades.py`, `gammamodel.py` | group-theoretical categories: intertwiner dimensions modulo 2, 3, 5, 7, the model of $\Gamma_N$, the summand in characteristic 3 | Section 3 |
+| `independence.py` | ranks of the noncrossing partition vectors modulo 2, 3, 5, 7 | Section 5 |
+| `cells.py` | quantum characteristic table, semisimplicity range of $TL_n(N)$ from the cell forms, 350 cases | Section 6 |
+| `determinants.py` | cell Gram determinants against the product formula, fattening identity, restriction from 4 to 3 letters | Sections 6, 10, 12 |
+| `tilting.py` | tilting multiplicities against cell ranks, 180 cases, and the decompositions for $O_3^+$ in characteristic 5 | Section 7 |
+| `positive.py` | elimination of the crossing partitions in degrees 4, 5, 6, the numbers $r(N,p)$ and the Gram ranks | Sections 8, 10 |
+| `tests.py` | the calculation on 5 positions in degree $N+1$, and the dimensions of the common fixed spaces on 4 points | Sections 8, 9 |
+| `pauli.py` | the Pauli change of basis on 4 points: images of words, invariance, independence | Section 9 |
+| `lowdegree.py` | Gram determinant of $NC(4)$, magic matrix test on the 15 partitions of 4 points | Section 10 |
+
+## Running the code
+
+Python 3.9 or later. Only `lowdegree.py` needs SymPy, all the other programs use the standard library. Some programs import `positive.py` and `cells.py`, so keep all the programs in the same folder, and run them from there, without the `-O` flag, since the checks are assertions:
 
 ```sh
 python3 positive.py
@@ -17,55 +46,5 @@ python3 -m pip install sympy
 python3 lowdegree.py
 ```
 
-## Quantum permutations
+Each program runs in a few seconds.
 
-`positive.py` enumerates all partitions in degrees 1 through 6. For each
-crossing partition it chooses two crossing blocks, rotates the word and
-uses the two spare labels of the magic matrix test. The resulting integer
-rows annihilate the noncrossing columns and give a triangular matrix
-with diagonal 1 on the crossing columns. In degrees 4, 5 and 6 there are
-1, 10 and 71 pivots.
-
-The script computes the first positive index r with U_r(sqrt(N)) = 0 in
-characteristic p by separating the even and odd polynomials. Independently,
-it computes Gram matrices by counting blocks in joins of partitions. For
-both (N, p) = (5, 29) and (6, 71), the ranks in degrees 1 through 6
-are 1, 2, 5, 14, 42, 131. The last matrix has size 132.
-
-`tests.py` checks the extra degree k = N + 1 in Section 8 for N = 4
-through 7. It enumerates all partitions and verifies that the five
-selected positions give exactly two nonzero coefficients, 1 and -1.
-For Section 9 it computes the intersection of the fixed spaces of the
-three group coactions on four points by sparse elimination. It checks
-the Catalan dimensions through degree 6 modulo 3, 5 and 7. Run it in
-the same folder as `positive.py`, which supplies the partition routines.
-
-`pauli.py` checks the Pauli change of basis on 4 points over F_5 and F_13,
-where -1 is a square. Random words of grade 1 have the predicted images,
-the images of the noncrossing vectors are invariant under conjugation and
-independent for k <= 5, and the conjugation invariants have the Catalan
-dimensions for k <= 4.
-
-`determinants.py` compares the cell Gram determinants of the Temperley-Lieb
-algebras with the product formula for n <= 8, checks the fattening identity
-relating NC(k) to the pairings of 2k points for k <= 5, and finds that the
-42 noncrossing vectors of degree 5 on 4 letters restrict to a space of
-dimension 41 on 3 letters.
-
-`lowdegree.py` factors the degree 4 Gram determinant symbolically, tests
-the magic matrix on all 15 partition vectors in four characteristics and
-lists primes larger than N dividing N^2 - 3N + 1 for 4 <= N <= 15.
-
-## Other checks
-
-- `grades.py` compares orbit counts with ranks in small examples, checks
-  the two grades of the directed triangle and tests the nilpotent element
-  in characteristic 3. It imports the group model from `gammamodel.py`.
-- `cells.py` compares the first singular one-arc form with the Chebyshev
-  recurrence, then checks the semisimplicity criterion in 350 cases using
-  link states and their Gram forms.
-- `tilting.py` compares tilting multiplicities with cell ranks in 180 cases
-  and computes dimensions for the free orthogonal group at N = 3 and p = 5.
-- `independence.py` computes ranks of partition vectors modulo 2, 3, 5 and 7.
-  It keeps one index string per orbit under relabeling to discard repeated
-  columns.
