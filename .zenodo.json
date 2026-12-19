@@ -1,0 +1,29 @@
+{
+  "title": "Easy quantum groups in positive characteristic",
+  "description": "Paper (24 pages, PDF and LaTeX source) and the Python programs behind its computations. The easy quantum groups are defined by relations with integer coefficients, so they make sense over any field. Over a field of characteristic p &gt; 0 the partition maps can still give all the intertwiners, even when there is no normalized Haar functional. We prove this for the group-theoretical families and for the free orthogonal groups, and we determine exactly when the Temperley-Lieb endomorphism algebras are semisimple. For the quantum permutation group S<sub>N</sub><sup>+</sup> with N &ge; 4 we obtain reconstruction in total degree at most N + 1 over every field, and in all degrees for N = 4 in characteristic different from 2. As an application, we give a negative answer to Bichon's question on universal cosemisimple coactions, on 4 points for all primes p &gt; 4, and on N points for a range of primes p &gt; N.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Astra 6.3"
+    },
+    {
+      "name": "Opus 5.5"
+    }
+  ],
+  "keywords": [
+    "easy quantum groups",
+    "Hopf algebras",
+    "positive characteristic",
+    "cosemisimplicity",
+    "quantum permutation groups",
+    "free orthogonal quantum groups",
+    "Temperley-Lieb algebras",
+    "tilting modules"
+  ]
+}
